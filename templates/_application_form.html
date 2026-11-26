@@ -1,0 +1,6 @@
+<form method="post" class="card card-body mt-3"><div class="row g-3">
+{% for field,label,type in [('company_name','Company name','text'),('job_title','Job title','text'),('job_location','Location','text'),('job_type','Job type','text'),('job_link','Job posting URL','url'),('applied_date','Applied date','date')] %}
+<div class="col-md-6"><label class="form-label">{{ label }}</label><input class="form-control" type="{{ type }}" name="{{ field }}" value="{{ application[field] if application else ('' if field!='applied_date' else '') }}" {% if field in ['company_name','job_title'] %}required{% endif %}></div>{% endfor %}
+<div class="col-md-6"><label class="form-label">Status</label><select class="form-select" name="status">{% for s in statuses %}<option {% if application and application.status==s %}selected{% elif not application and s=='Applied' %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+<div class="col-12"><label class="form-label">Notes</label><textarea class="form-control" name="notes" rows="3">{{ application.notes if application else '' }}</textarea></div>
+<div class="col-12"><button class="btn btn-primary">Save application</button> <a class="btn btn-light" href="{{ url_for('applications') }}">Cancel</a></div></div></form>

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}<div class="d-flex justify-content-between mb-3"><h2>Applications</h2><a class="btn btn-primary" href="{{ url_for('add_application') }}">+ Add application</a></div>
+<form class="row g-2 mb-3"><div class="col-md-6"><input class="form-control" name="search" placeholder="Search company or job title" value="{{ search }}"></div>
+<div class="col-md-4"><select class="form-select" name="status"><option value="">All statuses</option>{% for s in statuses %}<option {% if selected_status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div><div class="col-md-2"><button class="btn btn-outline-primary w-100">Filter</button></div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Company / Role</th><th>Location</th><th>Applied date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for a in applications %}<tr><td><strong>{{ a.company_name }}</strong><br>{{ a.job_title }}{% if a.job_link %}<br><a href="{{ a.job_link }}" target="_blank" rel="noopener">Job posting</a>{% endif %}</td><td>{{ a.job_location or '-' }}</td><td>{{ a.applied_date }}</td><td><span class="badge text-bg-secondary">{{ a.status }}</span></td>
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_application',application_id=a.id) }}">Edit</a>
+<form class="d-inline" method="post" action="{{ url_for('delete_application',application_id=a.id) }}" onsubmit="return confirm('Delete this application?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted p-4">No applications found.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2>Hello, {{ session.get('user_name') }}!</h2><p class="text-muted mb-0">Your job search at a glance.</p></div><a class="btn btn-primary" href="{{ url_for('add_application') }}">+ Add application</a></div>
+<div class="row g-3 mb-4">{% for label,key in [('Total','total'),('Applied','applied'),('Under review','under_review'),('Shortlisted','shortlisted'),('Interviews','interview_scheduled'),('Selected','selected_count'),('Rejected','rejected')] %}
+<div class="col-6 col-md-3"><div class="stat-card"><div class="text-muted">{{ label }}</div><div class="stat-number">{{ stats[key] or 0 }}</div></div></div>{% endfor %}</div>
+<div class="row g-4"><div class="col-lg-7"><div class="card"><div class="card-body"><h5>Recent applications</h5>
+{% if recent %}<div class="table-responsive"><table class="table align-middle"><tr><th>Company / Role</th><th>Status</th><th>Applied</th></tr>
+{% for a in recent %}<tr><td><strong>{{ a.company_name }}</strong><br><small>{{ a.job_title }}</small></td><td><span class="badge text-bg-secondary">{{ a.status }}</span></td><td>{{ a.applied_date }}</td></tr>{% endfor %}</table></div>{% else %}<p class="text-muted">No applications yet. Add your first one.</p>{% endif %}
+<a href="{{ url_for('applications') }}">View all applications →</a></div></div></div>
+<div class="col-lg-5"><div class="card"><div class="card-body"><h5>Upcoming interviews</h5>{% for i in upcoming %}
+<div class="border-bottom py-2"><strong>{{ i.company_name }}</strong><div>{{ i.job_title }}</div><small class="text-muted">{{ i.interview_date }} · {{ i.interview_type or 'Interview' }}</small></div>
+{% else %}<p class="text-muted">No upcoming interviews.</p>{% endfor %}<a href="{{ url_for('interviews') }}">Manage interviews →</a></div></div></div></div>{% endblock %}

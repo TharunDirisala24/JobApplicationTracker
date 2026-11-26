@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<h2>Interview schedule</h2><div class="card card-body my-3"><h5>Add interview</h5>
+{% if choices %}<form method="post" class="row g-3"><div class="col-md-6"><label class="form-label">Application</label><select class="form-select" name="application_id" required><option value="">Choose an application</option>{% for a in choices %}<option value="{{ a.id }}">{{ a.company_name }} - {{ a.job_title }}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label">Interview date and time</label><input class="form-control" type="datetime-local" name="interview_date" required></div>
+<div class="col-md-4"><label class="form-label">Interview type</label><input class="form-control" name="interview_type" placeholder="Technical / HR / Online"></div>
+<div class="col-md-8"><label class="form-label">Meeting link</label><input class="form-control" type="url" name="meeting_link"></div>
+<div class="col-12"><label class="form-label">Notes</label><textarea class="form-control" name="notes"></textarea></div><div class="col-12"><button class="btn btn-primary">Save interview</button></div></form>{% else %}<p class="text-muted">Add an application first to schedule an interview.</p>{% endif %}</div>
+<div class="card"><div class="table-responsive"><table class="table mb-0"><tr><th>Company / Role</th><th>Date and time</th><th>Type</th><th>Meeting</th></tr>
+{% for i in interviews %}<tr><td>{{ i.company_name }}<br>{{ i.job_title }}</td><td>{{ i.interview_date }}</td><td>{{ i.interview_type or '-' }}</td><td>{% if i.meeting_link %}<a href="{{ i.meeting_link }}" target="_blank" rel="noopener">Join</a>{% else %}-{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="text-center text-muted p-4">No interviews saved.</td></tr>{% endfor %}</table></div></div>{% endblock %}
